@@ -7,7 +7,7 @@
 # User-Defined Functions
 
 # Triggers
-trg_[dml_type]_[table object]
+trg_[dml_type]_[table_object]
 
 A trigger always fires after one or more data manipulation language (DML) events occur. These events include an insert, update or delete. The trigger must always reference an existing table object.
 
