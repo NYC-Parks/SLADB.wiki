@@ -1,6 +1,6 @@
 # Reference Tables
 
-###tbl_ref_calendar
+### tbl_ref_calendar
 This table stores date values and their corresponding characteristics that are used for translating dates from the tbl_ref_date_definition table.
 
 tbl_ref_sla
