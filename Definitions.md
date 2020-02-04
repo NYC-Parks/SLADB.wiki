@@ -1,6 +1,6 @@
-Fixed Date -
+Fixed Date - A calendar date irrespective of the day of the week. Examples 1/1/2019 or 1/1/2020
 
-Variable Date -
+Variable Date - A date dependent on the day of the week and the number of that week within a month. Examples: The Second Tuesday of November, The Last Monday of May.
 
 Service Level Agreement -
 
