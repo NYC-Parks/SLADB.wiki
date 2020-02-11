@@ -1,11 +1,11 @@
 # Tables
 tbl_[ref]_<logical_name>
 
-The data in SQL tables can typically be divided up into two different categories: data and reference. A reference table is one that contains values.
+The data in SQL tables can typically be divided up into two different categories: data and reference.
 
 tbl - Indicates that this object is a tbl.
 
-ref - Indicates that the table is used for reference purposes. In other words it’s likely used to enforce foreign key constraints between other table objects.
+ref - Indicates that the table is used for reference purposes. In other words, it’s likely used to enforce foreign key constraints between other table objects. It also allows for better database management because descriptions and other redundant information can be managed in a single table object.
 
 logical_name - The name of the table object should be meaningful and/or logical. For example, a table storing sales data should probably be named tbl_sales or tbl_sales_info rather than tbl_table1.
 
