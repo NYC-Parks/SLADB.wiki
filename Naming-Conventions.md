@@ -19,8 +19,10 @@ ref - Indicates that the view is used for reference purposes. The absence of a r
 logical_name - The name of the view object should be meaningful and/or logical. For example, a view showing historic sales data should be named vw_sales or vw_sales_historic rather than vw_view1.
 
 # Stored Procedures
-sp_[dml_events]_<table_object>
+sp_[dml_events]\_<table_object>
+
 OR
+
 sp_[purpose]
 
 sp - Indicates that this object is a stored procedure.
@@ -39,8 +41,10 @@ fn - Indicates that this object is a function.
 logical_name - The name of the function object should be meaningful and/or logical. For example, a function that converts the format of a date should be named fn_dateformat rather than fn_function1.
 
 # Triggers
-trg_<dml_events>_<table_object>
+trg_<dml_events>\_<table_object>
+
 OR
+
 trg_<dml_events>_<purpose>
 
 A trigger always fires after one or more data manipulation language (DML) events occur. These events include an insert, update or delete. The trigger must always reference an existing table object.
