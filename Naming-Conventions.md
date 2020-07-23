@@ -51,4 +51,4 @@ dml_events - Indicates the relevant DML events that fire this trigger. i = inser
 
 table_object - Indicates the name of the table object that fires the trigger.
 
-
+purpose - A descriptive name that indicates the purpose of the trigger if it is associated with DML events on several tables or that naming convention doesn’t make sense. An example might be trg_i_replace_nulls which indicates that this insert trigger replaces null values with some other value. 
