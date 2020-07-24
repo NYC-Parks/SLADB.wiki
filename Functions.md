@@ -1,1 +1,1 @@
-Views
+**fn_getdate(@date, @start)** - This function calculates the date of next closest Saturday (end) to the input date if the @start value is 0 and the date of next closest Sunday (start) to the input date if the @start value is 1.
