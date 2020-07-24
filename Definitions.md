@@ -1,14 +1,14 @@
-Fixed Date - A calendar date irrespective of the day of the week. Examples 1/1/2019 or 1/1/2020
+**Fixed Date** - A calendar date irrespective of the day of the week. Examples 1/1/2019 or 1/1/2020
 
-Variable Date - A date dependent on the day of the week and the number of that week within a month. Examples: The Second Tuesday of November, The Last Monday of May.
+**Variable Date** - A date dependent on the day of the week and the number of that week within a month. Examples: The Second Tuesday of November, The Last Monday of May.
 
-Service Level Agreement -
+**Service Level Agreement** - The cleaning standard, measured in the number of days visited per week, by which NYC Parks has internally agreed to visit a given park unit.
 
-Season -
+**Season** -
 
-In-season -
+**In-season** -
 
-Off-season -
+**Off-season** -
 
-Unit -
+**Unit** -
 
