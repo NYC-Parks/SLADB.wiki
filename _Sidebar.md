@@ -1,7 +1,7 @@
 
-[Home](https://github.com/NYC-Parks/SLADB/wiki#Home)
+[Home](https://github.com/NYC-Parks/SLADB/wiki/Home)
 
-[Definitions](https://github.com/NYC-Parks/SLADB/wiki#Definitions)
+[Definitions](https://github.com/NYC-Parks/SLADB/wiki/Definitions)
 
 
 Tables
