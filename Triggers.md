@@ -1,4 +1,4 @@
-trg_change_request_status - This insert trigger is implemented when a user submits an entry into the tbl_change_request table in order to track that the initial submission was made. It will always insert a value of 1 for the sla_change_status column.
+**trg_change_request_status** - This insert trigger is implemented when a user submits an entry into the tbl_change_request table in order to track that the initial submission was made. It will always insert a value of 1 for the sla_change_status column.
 
 trg_season_change - This insert trigger is implemented when an admin submits an entry to the tbl_sla_season_change table, which signifies the discontinuation of a season and the replacement with a new season. Existing units in tbl_unit_sla_season are updated to set effective equal to 0 and the effective_to date equal to the next closest Saturday. Additionally, a new entry is inserted for all the above records for these units with effective equal to 1 and effective_from date equal to the next closest Sunday, referencing the new season.
 
