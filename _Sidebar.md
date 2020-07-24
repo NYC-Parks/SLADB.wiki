@@ -9,8 +9,8 @@
 
 **[Functions](https://github.com/NYC-Parks/SLADB/wiki/Functions)**
 
-**[Stored Procedures](https://github.com/NYC-Parks/SLADB/wiki/Stored Procedures)**
+**[Stored Procedures](https://github.com/NYC-Parks/SLADB/wiki/Stored-Procedures)**
 
 **[Triggers](https://github.com/NYC-Parks/SLADB/wiki/Triggers)**
 
-**[Diagrams](https://github.com/NYC-Parks/SLADB/wiki/Diagrams**
+**[Diagrams](https://github.com/NYC-Parks/SLADB/wiki/Diagrams)**
