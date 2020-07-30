@@ -1,1 +1,7 @@
-Diagrams
+| Procedure or Triggers | Diagram Link |
+|-----------------------|--------------|
+| List:
+  * [trg_u_tbl_sla_season](https://github.com/NYC-Parks/SLADB/blob/master/trg_u_tbl_sla_season.sql)
+  * [sp_m_tbl_sla_season_date](https://github.com/NYC-Parks/SLADB/blob/master/sp_u_sla_season_date.sql) 
+  * [sp_u_sla_season_date](https://github.com/NYC-Parks/SLADB/blob/master/sp_u_sla_season_date.sql) | 
+[Diagram](https://github.com/NYC-Parks/SLADB/blob/master/images/trg_sla_season_date_update.png)|
