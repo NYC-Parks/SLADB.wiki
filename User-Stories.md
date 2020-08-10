@@ -1,7 +1,7 @@
 ## Change Request
 - As a Borough Analyst or Chief I would like to have the ability to add, remove or modify the Service Level Agreement and/or season values for all units within my Borough. This will allow us to request changes if and when the circumstances and track the progress of our request.
 
-- As the Chief Operating Officer or Citywide Admin I would like to have the ability to review, approve or deny SLA change requests that have appropriate documentation so that I can make an informed decision. I would also like to be notified and reminded by email that a new request has been submitted. I would like this functionality so that I can more effectively manage SLA across all NYC Parks’ sites.
+- As the Chief Operating Officer or Citywide Admin I would like to have the ability to review, approve or deny SLA and/or season change requests for units that have appropriate documentation so that I can make an informed decision. I would also like to be notified and reminded by email that a new request has been submitted. I would like this functionality so that I can more effectively manage SLA and seasons across all NYC Parks’ units.
 
 ## Seasonal SLAs
 
