@@ -3,6 +3,9 @@
 
 - As the Chief Operating Officer or Citywide Admin I would like to have the ability to review, approve or deny SLA and/or season change requests for units that have appropriate documentation so that I can make an informed decision. I would also like to be notified and reminded by email that a new request has been submitted. I would like this functionality so that I can more effectively manage SLA and seasons across all NYC Parks’ units.
 
+Tables Affected:
+
+
 ## Seasonal SLAs
 
 - As COO and a Borough Chief I want the service level agreement (SLA) for certain parks to change according to the season so that parks are held to different cleaning standards based on the expected usage of the park. For example, beach properties should have expectation that they are cleaned daily during the high-usage summer season, and less frequently during the winter season.
