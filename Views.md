@@ -6,7 +6,7 @@
 
 **vw_sla_code_pivot** - This view translates the numeric SLA codes into a human-readable format and indicates whether an SLA is year-round. 
 
-**vw_sla_historic** - 
+**vw_sla_historic** - This view shows all historic SLA assignments for every unit with effective_start and effective_end dates.
 
 **vw_unit_sla_season_last_id** - 
 
