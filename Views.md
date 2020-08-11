@@ -10,4 +10,4 @@
 
 **vw_unit_sla_season_last_id** - 
 
-**vw_unit_sla_season_unassigned** - 
+**vw_unit_sla_season_unassigned** - This view shows all units that are not currently assigned an SLA (ie. A, B, C, N) and season.
