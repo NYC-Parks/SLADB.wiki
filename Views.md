@@ -1,1 +1,13 @@
-Testing
+**vw_day_rank_dropdown** - 
+
+**vw_pending_change_request** - This view is intended to show outstanding change requests to Chiefs, Borough Analysts, and COO. Outstanding change requests mean that they have a status of '1' (submitted) in tbl_change_request_status but no other corresponding records for that given change_request_id.
+
+**vw_ref_sla_season_definition** - 
+
+**vw_sla_code_pivot** - This view translates the numeric SLA codes into a human-readable format and indicates whether an SLA is year-round. 
+
+**vw_sla_historic** - 
+
+**vw_unit_sla_season_last_id** - 
+
+**vw_unit_sla_season_unassigned** - 
