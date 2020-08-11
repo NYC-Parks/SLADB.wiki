@@ -8,6 +8,6 @@
 
 **vw_sla_historic** - This view shows all historic SLA assignments for every unit with effective_start and effective_end dates.
 
-**vw_unit_sla_season_last_id** - 
+**vw_unit_sla_season_last_id** - This view was created specifically for use by trg_i_tbl_unit_sla_season in order to identify effective records for units that were recently approved for a new SLA or season. 
 
 **vw_unit_sla_season_unassigned** - This view shows all units that are not currently assigned an SLA (ie. A, B, C, N) and season.
