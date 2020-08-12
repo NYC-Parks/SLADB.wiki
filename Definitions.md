@@ -4,7 +4,7 @@
 
 **Service Level Agreement** - The cleaning standard, measured in the number of days visited per week, by which NYC Parks has internally agreed to visit a given park unit.
 
-**Season** -
+**Season** - A season is a defined range between two dates whereby the SLA of units
 
 **In-season** -
 
