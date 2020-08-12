@@ -10,7 +10,7 @@
 
 **trg_u_tbl_ref_unit** - This update trigger is fired when the unit_status in the tbl_ref_unit table changes from the value of ‘I’ to a value of ‘D’ signalling that it has been decommissioned in AMPS. The trigger updates the table tbl_unit_sla_season table and sets the value of effective to 0 and the value of effective_to equal to the date of next closest Saturday.
 
-**trg_i_tbl_unit_sla_season** - 
+**trg_i_tbl_unit_sla_season** - This insert trigger is fired when a new record is inserted into the tbl_unit_sla_season table to 
 
 **trg_i_tbl_ref_calendar** - This insert trigger is fired when the system inserts new records into the tbl_ref_calendar table. It updates the row include the rank of day within a specific month and year (example: the last Monday of May).
 
