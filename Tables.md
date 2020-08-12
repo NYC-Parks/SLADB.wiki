@@ -28,13 +28,11 @@
 
 # Data Tables
 
-**tbl_sla_change_request** - This table stores a change request identification number, the alphanumeric code for a unit, a numeric code for the type of change being requested, a numeric code for the season change being requested (if applicable), the alphabetic code for the SLA change being requested (if applicable), a numeric code for the justification and a written justification that describes why an SLA should be changed. Values in this table can be updated or added through the frontend at the request a Borough Commissioner, Borough Chief, Deputy Chief or a Borough Analyst.
-
-**tbl_sla_change_request_justification** - This table stores a change request identification number and description of the associated justification(s) that are required to make a decision about the status of a change request. Values in this table can be updated or added through the frontend at by a Borough Analyst.
+**tbl_sla_change_request** - This table stores a change request identification number, the alphanumeric code for a unit, a numeric code for the type of change being requested, a numeric code for the season change being requested (if applicable), the alphabetic code for the SLA change being requested (if applicable), and a written justification that describes why an SLA should be changed. Values in this table can be updated or added through the frontend at the request a Borough Commissioner, Borough Chief, Deputy Chief or a Borough Analyst.
 
 **tbl_sla_change_request_status** - This table stores a change request identification number, the status of the change request status, the date stamp of the status change and the employee registration number (ERN) of the submitter. The status values in this table can be changed by specific individuals or groups which have been predetermined. For example, only the COO or FDC can approve a request.
 
-**tbl_sla_season** - This table stores numeric codes and descriptions of SLA seasons as well as an indicator of whether the season record is still active. Values in this table can be updated or added through the frontend at the request of Legal, the Chief Operating Office, First Deputy Commissioner or the Commissioner.
+**tbl_sla_season** - This table stores a unique numeric code for a season, a description of a season and a binary of whether the season is active. Values in this table should generally remain unchanged, however, updates to descriptions or additions may be made at the request of Legal, the Chief Operating Office, First Deputy Commissioner or the Commissioner.
 
 **tbl_sla_season_change** - This table stores the numeric codes associated with an old and new season_id. It’s intended to allow users to deactivate an existing season, replace it with a new season and move all the records from the old season to the new season.
 
