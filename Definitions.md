@@ -1,10 +1,8 @@
-**Fixed Date** - A calendar date irrespective of the day of the week. Examples 1/1/2019 or 1/1/2020
+**Service Level Agreement (SLA)** - The cleaning standard, measured in the number of days visited per week, by which NYC Parks has internally agreed to visit a given park unit.
 
-**Variable Date** - A date dependent on the day of the week and the number of that week within a month. Examples: The Second Tuesday of November, The Last Monday of May.
+**Unit** - An administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.
 
-**Service Level Agreement** - The cleaning standard, measured in the number of days visited per week, by which NYC Parks has internally agreed to visit a given park unit.
-
-**Season** - A season is an approved date range dictated by anticipated usage and/or visitation of Park units.
+**Season** - A season is an approved date range dictated by anticipated usage and/or visitation of units. These date ranges may include both fixed and variable dates (defined below).
 
 **Year-Round Season** - A season that runs throughout the entire calendar year and does not allow for variability in the SLAs.
 
@@ -14,6 +12,8 @@
 
 **Off-season** - The period of the season where usage and visitation is expected to be low. 
 
-**Unit** - An administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.
+**Fixed Date** - A calendar date irrespective of the day of the week. Examples 1/1/2019 or 1/1/2020
 
+**Variable Date** - A date dependent on the day of the week and the number of that week within a month. Examples: The Second Tuesday of November, The Last Monday of May.
 
+**Change Request** - A request submitted by a borough Analyst or Chief to add or update an SLA or season for a specific unit (as defined above).
