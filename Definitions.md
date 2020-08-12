@@ -4,11 +4,16 @@
 
 **Service Level Agreement** - The cleaning standard, measured in the number of days visited per week, by which NYC Parks has internally agreed to visit a given park unit.
 
-**Season** - A season is a defined range between two dates whereby the SLA of units
+**Season** - A season is an approved date range dictated by anticipated usage and/or visitation of Park units.
 
-**In-season** -
+**Year-Round Season** - A season that runs throughout the entire calendar year and does not allow for variability in the SLAs.
 
-**Off-season** -
+**Periodic Season** - A season that has an in-season and off-season period and allows for variability in the SLAs.
 
-**Unit** -
+**In-season** - The period of the season where usage and visitation is expected to be high. This may also be referred to as the "high season" or "peak season." For example, Manhattan Beach is expected to have much higher visitation and usage when the weather is warm than during other parts of the year.
+
+**Off-season** - The period of the season where usage and visitation is expected to be low. 
+
+**Unit** - An administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.
+
 
