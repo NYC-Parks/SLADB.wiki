@@ -11,13 +11,13 @@ https://trello.com/c/gEQlMxOH/195-sla-or-season-change-request-related-to-sladb
 
 ## New or Updated Seasons
 
-DAN TO ADD USER STORY TO TRELLO
+- As the COO Admin, I want to be able to add new and/or remove existing seasons so that I can group NYC Parks units based on their expected usage. I also want to be able to reassign in bulk units from a season that is being removed to a new season to remove the need to manually reassign each unit.
 
 Tables Affected:
 - tbl_sla_season
+- tbl_ref_sla_season_definition
+- tbl_sla_season_date
 - tbl_sla_season_change
-
-https://trello.com/c/wa8gzgw5/196-new-or-updated-season-creation
 
 ## Seasonal SLAs
 
