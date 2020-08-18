@@ -28,7 +28,7 @@
 
 # Data Tables
 
-**tbl_sla_change_request** - This table stores a change request identification number, the alphanumeric code for a unit, a numeric code for the type of change being requested, a numeric code for the season change being requested (if applicable), the alphabetic code for the SLA change being requested (if applicable), and a written justification that describes why an SLA should be changed. Values in this table can be updated or added through the frontend at the request a Borough Commissioner, Borough Chief, Deputy Chief or a Borough Analyst.
+**tbl_change_request** - This table stores a change request identification number, the alphanumeric code for a unit, a numeric code for the type of change being requested, a numeric code for the season change being requested (if applicable), the alphabetic code for the SLA change being requested (if applicable), and a written justification that describes why an SLA should be changed. Values in this table can be updated or added through the frontend at the request a Borough Commissioner, Borough Chief, Deputy Chief or a Borough Analyst.
 
 **tbl_sla_change_request_status** - This table stores a change request identification number, the status of the change request status, the date stamp of the status change and the employee registration number (ERN) of the submitter. The status values in this table can be changed by specific individuals or groups which have been predetermined. For example, only the COO or FDC can approve a request.
 
