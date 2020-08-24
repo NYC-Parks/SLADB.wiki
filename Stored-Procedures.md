@@ -7,3 +7,5 @@
 **sp_i_tbl_unit_sla_season** - When the change request status is 2 (ie. approved) from tbl_change_request_status, this stored procedure inserts change requests from tbl_change_request where the effective_start_adj date is less than or equal to the current date into tbl_unit_sla_season.
 
 **sp_u_tbl_sla_season** - When an admin has set an effective_end date for a season, this stored procedure will set a season to have an effective value equal to '0' if the effective_end date is less than or equal to the current date.
+
+**sp_u_tbl_change_request** - When a new change request is submitted, this stored procedure checks the validity of entry. This validation includes checking if the unit in the change request is not decommissioned (unit_status = D), does not reference a season that will no longer be effective (effective = 1) when the change request is supposed to become effective and making sure that a year round SLA is assigned to year round season only.
