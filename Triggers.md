@@ -21,3 +21,5 @@
 **trg_ai_tbl_ref_calendar** - This after insert trigger is fired when the system inserts new records into the tbl_ref_calendar table. It updates the row include the rank of day within a specific month and year (example: the last Monday of May).
 
 **trg_ai_tbl_ref_sla** - This after insert trigger is fired when an administrator adds new record(s) into the tbl_ref_sla table. It inserts new rows into the tbl_ref_sla_code table to make sure that the number of rows in this table is equivalent to the number of rows in tbl_ref_sla squared.
+
+**trg_ii_tbl_ref_season_definition** - This instead of insert trigger validates the information being input into the tbl_ref_season_definition table. The validation is based on the value of the date_ref_fixed column. It includes checking that the information for the required columns has been entered, removes any extraneous information and returns an error if the correct information has not been provided.
