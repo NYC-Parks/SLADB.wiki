@@ -1,6 +1,6 @@
 **trg_ai_tbl_change_request** - This after insert trigger is fired when a user submits an entry into the tbl_change_request table. A corresponding record for the inserted change request is added to tbl_change_request_status and then executes sp_u_tbl_change_request.
 
-**trg_ii_tbl_change_request** - This instead of insert trigger is fired when a user submits an entry into the tbl_change_request table. The trigger calculates the effective_start_adj date and then inserts the record (with this value) into tbl_change_request.
+**trg_ii_tbl_change_request** - This instead of insert trigger is fired when a user submits an entry into the tbl_change_request table. The trigger calculates the effective_start_adj date and then inserts the record (with this value) into tbl_change_request. This trigger also prevents duplicate change requests from being submitted for a unit if an existing one with a status of "submitted" already exists.
 
 **trg_fu_tbl_change_request** - This for update trigger is fired when a user updates the value of the sla_change_status column in tbl_change_request. A corresponding record for the updated change requests is added to tbl_request_status if the sla_change_status. It also ensures that records never move from a terminal status of 4 (Invalid) to 2 (Approved) or 3 (Rejected) in the tbl_change_request table.
 
