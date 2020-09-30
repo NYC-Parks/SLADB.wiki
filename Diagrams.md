@@ -1,3 +1,7 @@
+- Add some context here
+- Rethink the naming conventions of the diagrams so they provide more information about the process
+
+
 | Procedure or Triggers | Diagram Link |
 |-----------------------|--------------|
 |Overall Diagram, most stored procedures and triggers |[Overall Diagram](https://github.com/NYC-Parks/SLADB/blob/master/images/overall_process.png)|
