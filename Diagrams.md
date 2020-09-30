@@ -1,5 +1,5 @@
 - Add some context here
-- Rethink the naming conventions of the diagrams so they provide more information about the process
+- Rethink the naming conventions of the diagrams so they provide more information about the process (add another column to the table with sequence of events)
 
 
 | Procedure or Triggers | Diagram Link |
