@@ -16,4 +16,6 @@
 
 **Variable Date** - A date dependent on the day of the week and the number of that week within a month. Examples: The Second Tuesday of November, The Last Monday of May.
 
+**Day Rank** - The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.
+
 **Change Request** - A request submitted by a borough Analyst or Chief to add or update an SLA or season for a specific unit (as defined above).
