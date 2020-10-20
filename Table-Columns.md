@@ -24,22 +24,17 @@
 | vw_unit_sla_season_last_id    | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | vw_unit_sla_season_last_id    | sla_season_id                | The unique id assigned to each row of a data in tbl_unit_sla_season.                     |                  2 | NO            | int            |
 | vw_unit_sla_season_last_id    | effective_start_adj          |                      |                  3 | NO            | date           |
-| vw_unit_sla_season_last_id    | row_rank                     |                      |                  4 | YES           | bigint         |
-| vw_unit_sla_season_last_id    | n                            |                      |                  5 | YES           | int            |
-| vw_delayed_change_request     | change_request_id            |                      |                  1 | NO            | int            |
-| vw_delayed_change_request     | unit_id                      |                      |                  2 | NO            | nvarchar(30)   |
+| vw_unit_sla_season_last_id    | row_rank                     | For each unit_id where effective = 1 in tbl_unit_sla_season, the rank of that record ordered by the effective_start_adj date.                     |                  4 | YES           | bigint         |
+| vw_unit_sla_season_last_id    | n                            | The count of records for each unit_id where effective = 1 in tbl_unit_sla_season.                     |                  5 | YES           | int            |
+| vw_delayed_change_request     | change_request_id            | The unique id assigned to a specific change request.                     |                  1 | NO            | int            |
+| vw_delayed_change_request     | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | vw_delayed_change_request     | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
-| vw_delayed_change_request     | season_id                    |                      |                  4 | NO            | int            |
+| vw_delayed_change_request     | season_id                    | The unique id assigned to a specific season.                     |                  4 | NO            | int            |
 | vw_delayed_change_request     | effective_start              |                      |                  5 | NO            | date           |
 | vw_delayed_change_request     | effective_start_adj          |                      |                  6 | YES           | date           |
-| vw_delayed_change_request     | change_request_justification |                      |                  7 | NO            | nvarchar(2000) |
-| vw_delayed_change_request     | change_request_comments      |                      |                  8 | YES           | nvarchar(2000) |
+| vw_delayed_change_request     | change_request_justification | The written justification as to why a season_id or sla_code needs to be changed for a specific unit_id.                      |                  7 | NO            | nvarchar(2000) |
+| vw_delayed_change_request     | change_request_comments      | The written comments explaining the approval or rejection of a specific change request.                     |                  8 | YES           | nvarchar(2000) |
 | vw_delayed_change_request     | sla_change_status            |                      |                  9 | NO            | int            |
-| tbl_change_request            | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | YES           | varchar(-1)    |
-| tbl_change_request            | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  2 | YES           | bigint         |
-| tbl_change_request            | season_id                    |                      |                  3 | YES           | bigint         |
-| tbl_change_request            | effective_start              |                      |                  4 | YES           | datetime       |
-| tbl_change_request            | change_request_justification |                      |                  5 | YES           | varchar(-1)    |
 | tbl_ref_sla                   | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  1 | NO            | nvarchar(1)    |
 | tbl_ref_sla                   | sla_desc                     |                      |                  2 | YES           | nvarchar(128)  |
 | tbl_ref_sla                   | sla_min_days                 | The minimum number of days required to meet the given sla_id.                     |                  3 | YES           | int            |
@@ -75,7 +70,7 @@
 | tbl_ref_unit                  | unit_commiss                 |                      |                  7 | YES           | datetime       |
 | tbl_ref_unit                  | unit_updated                 |                      |                  8 | YES           | datetime       |
 | tbl_ref_unit                  | unit_withdraw                |                      |                  9 | YES           | datetime       |
-| tbl_sla_season                | season_id                    |                      |                  1 | NO            | int            |
+| tbl_sla_season                | season_id                    | The unique id assigned to a specific season.                      |                  1 | NO            | int            |
 | tbl_sla_season                | season_desc                  |                      |                  2 | YES           | nvarchar(128)  |
 | tbl_sla_season                | year_round                   |                      |                  3 | NO            | bit            |
 | tbl_sla_season                | effective                    |                      |                  4 | NO            | bit            |
@@ -86,7 +81,7 @@
 | tbl_sla_season                | created_date_utc             |                      |                  9 | YES           | datetime       |
 | tbl_sla_season                | updated_date_utc             |                      |                 10 | YES           | datetime       |
 | tbl_ref_sla_season_definition | season_date_ref_id           |                      |                  1 | NO            | int            |
-| tbl_ref_sla_season_definition | season_id                    |                      |                  2 | YES           | int            |
+| tbl_ref_sla_season_definition | season_id                    | The unique id assigned to a specific season.                      |                  2 | YES           | int            |
 | tbl_ref_sla_season_definition | date_ref_fixed               |                      |                  3 | NO            | bit            |
 | tbl_ref_sla_season_definition | month_name_desc              |                      |                  4 | NO            | nvarchar(9)    |
 | tbl_ref_sla_season_definition | date_ref_day_number          |                      |                  5 | YES           | int            |
@@ -98,22 +93,22 @@
 | tbl_ref_sla_translation       | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  2 | NO            | nvarchar(1)    |
 | tbl_ref_sla_translation       | date_category_id             |                      |                  3 | NO            | int            |
 | tbl_ref_sla_translation       | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  4 | NO            | int            |
-| tbl_change_request            | change_request_id            |                      |                  1 | NO            | int            |
+| tbl_change_request            | change_request_id            | The unique id assigned to a specific change request.                     |                  1 | NO            | int            |
 | tbl_change_request            | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | tbl_change_request            | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
-| tbl_change_request            | season_id                    |                      |                  4 | NO            | int            |
+| tbl_change_request            | season_id                    | The unique id assigned to a specific season.                      |                  4 | NO            | int            |
 | tbl_change_request            | effective_start              |                      |                  5 | NO            | date           |
 | tbl_change_request            | effective_start_adj          |                      |                  6 | YES           | date           |
-| tbl_change_request            | change_request_justification |                      |                  7 | NO            | nvarchar(2000) |
-| tbl_change_request            | change_request_comments      |                      |                  8 | YES           | nvarchar(2000) |
+| tbl_change_request            | change_request_justification | The written justification as to why a season_id or sla_code needs to be changed for a specific unit_id.                      |                  7 | NO            | nvarchar(2000) |
+| tbl_change_request            | change_request_comments      | The written comments explaining the approval or rejection of a specific change request.                     |                  8 | YES           | nvarchar(2000) |
 | tbl_change_request            | sla_change_status            |                      |                  9 | NO            | int            |
 | tbl_change_request_status     | change_request_status_id     |                      |                  1 | NO            | int            |
-| tbl_change_request_status     | change_request_id            |                      |                  2 | YES           | int            |
+| tbl_change_request_status     | change_request_id            | The unique id assigned to a specific change request.                     |                  2 | YES           | int            |
 | tbl_change_request_status     | sla_change_status            |                      |                  3 | YES           | int            |
 | tbl_change_request_status     | created_date_utc             |                      |                  4 | YES           | datetime       |
 | tbl_change_request_status     | created_user                 |                      |                  5 | NO            | nvarchar(7)    |
 | tbl_sla_season_date           | season_date_id               |                      |                  1 | NO            | int            |
-| tbl_sla_season_date           | season_id                    |                      |                  2 | YES           | int            |
+| tbl_sla_season_date           | season_id                    | The unique id assigned to a specific season.                      |                  2 | YES           | int            |
 | tbl_sla_season_date           | effective_start              |                      |                  3 | NO            | date           |
 | tbl_sla_season_date           | effective_start_adj          |                      |                  4 | YES           | date           |
 | tbl_sla_season_date           | effective_end                |                      |                  5 | NO            | date           |
@@ -122,11 +117,11 @@
 | tbl_unit_sla_season           | sla_season_id                |                      |                  1 | NO            | int            |
 | tbl_unit_sla_season           | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | tbl_unit_sla_season           | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
-| tbl_unit_sla_season           | season_id                    |                      |                  4 | NO            | int            |
+| tbl_unit_sla_season           | season_id                    | The unique id assigned to a specific season.                      |                  4 | NO            | int            |
 | tbl_unit_sla_season           | effective                    |                      |                  5 | NO            | bit            |
 | tbl_unit_sla_season           | effective_start_adj          |                      |                  6 | NO            | date           |
 | tbl_unit_sla_season           | effective_end_adj            |                      |                  7 | YES           | date           |
-| tbl_unit_sla_season           | change_request_id            |                      |                  8 | YES           | int            |
+| tbl_unit_sla_season           | change_request_id            | The unique id assigned to a specific change request.                     |                  8 | YES           | int            |
 | tbl_unit_sla_season           | created_date_utc             |                      |                  9 | YES           | datetime       |
 | tbl_unit_sla_season           | updated_date_utc             |                      |                 10 | YES           | datetime       |
 | tbl_sla_season_change         | season_change_id             |                      |                  1 | NO            | int            |
