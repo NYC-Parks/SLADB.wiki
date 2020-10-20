@@ -9,9 +9,9 @@
 | vw_sla_historic               | sla_min_days                 | The minimum number of days required to meet the given sla_id.                     |                  7 | YES           | int            |
 | vw_sla_historic               | sla_max_days                 | The maximum number of days required to meet the given sla_id.                     |                  8 | YES           | int            |
 | vw_sla_code_pivot             | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                     |                  1 | NO            | int            |
-| vw_sla_code_pivot             | in_season_sla                |                      |                  2 | NO            | nvarchar(1)    |
-| vw_sla_code_pivot             | off_season_sla               |                      |                  3 | YES           | nvarchar(1)    |
-| vw_sla_code_pivot             | year_round                   |                      |                  4 | YES           | bit            |
+| vw_sla_code_pivot             | in_season_sla                | The translation of the sla_code into the in-season sla_id.                    |                  2 | NO            | nvarchar(1)    |
+| vw_sla_code_pivot             | off_season_sla               | The translation of the sla_code into the off-season sla_id.                       |                  3 | YES           | nvarchar(1)    |
+| vw_sla_code_pivot             | year_round                   | A binary indicator of whether the season runs throughout the entire calendar year.                    |                  4 | YES           | bit            |
 | vw_unit_sla_season_unassigned | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | vw_unit_sla_season_unassigned | unit_desc                    |                      |                  2 | YES           | nvarchar(80)   |
 | vw_unit_sla_season_unassigned | unit_class                   |                      |                  3 | YES           | nvarchar(8)    |
@@ -22,7 +22,7 @@
 | vw_unit_sla_season_unassigned | unit_updated                 |                      |                  8 | YES           | datetime       |
 | vw_unit_sla_season_unassigned | unit_withdraw                |                      |                  9 | YES           | datetime       |
 | vw_unit_sla_season_last_id    | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
-| vw_unit_sla_season_last_id    | sla_season_id                |                      |                  2 | NO            | int            |
+| vw_unit_sla_season_last_id    | sla_season_id                | The unique id assigned to each row of a data in tbl_unit_sla_season.                     |                  2 | NO            | int            |
 | vw_unit_sla_season_last_id    | effective_start_adj          |                      |                  3 | NO            | date           |
 | vw_unit_sla_season_last_id    | row_rank                     |                      |                  4 | YES           | bigint         |
 | vw_unit_sla_season_last_id    | n                            |                      |                  5 | YES           | int            |
