@@ -51,7 +51,7 @@
 | tbl_ref_sla_season_day_name   | ndays_sunday                 | The number of days added to the day_name_desc to reach Sunday.                     |                  3 | NO            | int            |
 | tbl_ref_sla_season_day_name   | ndays_saturday               | The number of days added to the day_name_desc to reach Saturday.                      |                  4 | NO            | int            |
 | tbl_ref_sla_season_day_rank   | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  1 | NO            | nvarchar(5)    |
-| tbl_ref_sla_season_day_rank   | day_rank_desc                |                      |                  2 | YES           | nvarchar(128)  |
+| tbl_ref_sla_season_day_rank   | day_rank_desc                | The translation of the day_rank_id into a human-readable format.                     |                  2 | YES           | nvarchar(128)  |
 | tbl_ref_sla_season_month_name | month_name_num               |                      |                  1 | NO            | int            |
 | tbl_ref_sla_season_month_name | month_name_desc              |                      |                  2 | NO            | nvarchar(9)    |
 | tbl_ref_sla_season_month_name | month_max_days               |                      |                  3 | NO            | int            |
