@@ -2,17 +2,17 @@
 |:------------------------------|:-----------------------------|:---------------------|-------------------:|:--------------|:---------------|
 | vw_sla_historic               | borough                      |                      |                  1 | YES           | nvarchar(1)    |
 | vw_sla_historic               | district                     |                      |                  2 | YES           | nvarchar(15)   |
-| vw_sla_historic               | unit_id                      |                      |                  3 | NO            | nvarchar(30)   |
+| vw_sla_historic               | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  3 | NO            | nvarchar(30)   |
 | vw_sla_historic               | effective_start_adj          |                      |                  4 | YES           | date           |
 | vw_sla_historic               | effective_end_adj            |                      |                  5 | YES           | date           |
-| vw_sla_historic               | sla_id                       |                      |                  6 | YES           | nvarchar(1)    |
-| vw_sla_historic               | sla_min_days                 |                      |                  7 | YES           | int            |
-| vw_sla_historic               | sla_max_days                 |                      |                  8 | YES           | int            |
-| vw_sla_code_pivot             | sla_code                     |                      |                  1 | NO            | int            |
+| vw_sla_historic               | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  6 | YES           | nvarchar(1)    |
+| vw_sla_historic               | sla_min_days                 | The minimum number of days required to meet the given sla_id.                     |                  7 | YES           | int            |
+| vw_sla_historic               | sla_max_days                 | The maximum number of days required to meet the given sla_id.                     |                  8 | YES           | int            |
+| vw_sla_code_pivot             | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                     |                  1 | NO            | int            |
 | vw_sla_code_pivot             | in_season_sla                |                      |                  2 | NO            | nvarchar(1)    |
 | vw_sla_code_pivot             | off_season_sla               |                      |                  3 | YES           | nvarchar(1)    |
 | vw_sla_code_pivot             | year_round                   |                      |                  4 | YES           | bit            |
-| vw_unit_sla_season_unassigned | unit_id                      |                      |                  1 | NO            | nvarchar(30)   |
+| vw_unit_sla_season_unassigned | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | vw_unit_sla_season_unassigned | unit_desc                    |                      |                  2 | YES           | nvarchar(80)   |
 | vw_unit_sla_season_unassigned | unit_class                   |                      |                  3 | YES           | nvarchar(8)    |
 | vw_unit_sla_season_unassigned | unit_mrc                     |                      |                  4 | YES           | nvarchar(15)   |
@@ -21,29 +21,29 @@
 | vw_unit_sla_season_unassigned | unit_commiss                 |                      |                  7 | YES           | datetime       |
 | vw_unit_sla_season_unassigned | unit_updated                 |                      |                  8 | YES           | datetime       |
 | vw_unit_sla_season_unassigned | unit_withdraw                |                      |                  9 | YES           | datetime       |
-| vw_unit_sla_season_last_id    | unit_id                      |                      |                  1 | NO            | nvarchar(30)   |
+| vw_unit_sla_season_last_id    | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | vw_unit_sla_season_last_id    | sla_season_id                |                      |                  2 | NO            | int            |
 | vw_unit_sla_season_last_id    | effective_start_adj          |                      |                  3 | NO            | date           |
 | vw_unit_sla_season_last_id    | row_rank                     |                      |                  4 | YES           | bigint         |
 | vw_unit_sla_season_last_id    | n                            |                      |                  5 | YES           | int            |
 | vw_delayed_change_request     | change_request_id            |                      |                  1 | NO            | int            |
 | vw_delayed_change_request     | unit_id                      |                      |                  2 | NO            | nvarchar(30)   |
-| vw_delayed_change_request     | sla_code                     |                      |                  3 | NO            | int            |
+| vw_delayed_change_request     | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | vw_delayed_change_request     | season_id                    |                      |                  4 | NO            | int            |
 | vw_delayed_change_request     | effective_start              |                      |                  5 | NO            | date           |
 | vw_delayed_change_request     | effective_start_adj          |                      |                  6 | YES           | date           |
 | vw_delayed_change_request     | change_request_justification |                      |                  7 | NO            | nvarchar(2000) |
 | vw_delayed_change_request     | change_request_comments      |                      |                  8 | YES           | nvarchar(2000) |
 | vw_delayed_change_request     | sla_change_status            |                      |                  9 | NO            | int            |
-| dbo.tbl_change_request        | unit_id                      |                      |                  1 | YES           | varchar(-1)    |
-| dbo.tbl_change_request        | sla_code                     |                      |                  2 | YES           | bigint         |
-| dbo.tbl_change_request        | season_id                    |                      |                  3 | YES           | bigint         |
-| dbo.tbl_change_request        | effective_start              |                      |                  4 | YES           | datetime       |
-| dbo.tbl_change_request        | change_request_justification |                      |                  5 | YES           | varchar(-1)    |
-| tbl_ref_sla                   | sla_id                       |                      |                  1 | NO            | nvarchar(1)    |
+| tbl_change_request            | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | YES           | varchar(-1)    |
+| tbl_change_request            | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  2 | YES           | bigint         |
+| tbl_change_request            | season_id                    |                      |                  3 | YES           | bigint         |
+| tbl_change_request            | effective_start              |                      |                  4 | YES           | datetime       |
+| tbl_change_request            | change_request_justification |                      |                  5 | YES           | varchar(-1)    |
+| tbl_ref_sla                   | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  1 | NO            | nvarchar(1)    |
 | tbl_ref_sla                   | sla_desc                     |                      |                  2 | YES           | nvarchar(128)  |
-| tbl_ref_sla                   | sla_min_days                 |                      |                  3 | YES           | int            |
-| tbl_ref_sla                   | sla_max_days                 |                      |                  4 | YES           | int            |
+| tbl_ref_sla                   | sla_min_days                 | The minimum number of days required to meet the given sla_id.                     |                  3 | YES           | int            |
+| tbl_ref_sla                   | sla_max_days                 | The maximum number of days required to meet the given sla_id.                     |                  4 | YES           | int            |
 | tbl_ref_sla_change_status     | sla_change_status            |                      |                  1 | NO            | int            |
 | tbl_ref_sla_change_status     | sla_change_status_desc       |                      |                  2 | YES           | nvarchar(128)  |
 | tbl_ref_sla_season_category   | date_category_id             |                      |                  1 | NO            | int            |
@@ -66,7 +66,7 @@
 | tbl_ref_calendar              | day_number                   |                      |                  4 | YES           | int            |
 | tbl_ref_calendar              | day_name_desc                |                      |                  5 | YES           | nvarchar(30)   |
 | tbl_ref_calendar              | day_rank_id                  |                      |                  6 | YES           | nvarchar(5)    |
-| tbl_ref_unit                  | unit_id                      |                      |                  1 | NO            | nvarchar(30)   |
+| tbl_ref_unit                  | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | tbl_ref_unit                  | unit_desc                    |                      |                  2 | YES           | nvarchar(80)   |
 | tbl_ref_unit                  | unit_class                   |                      |                  3 | YES           | nvarchar(8)    |
 | tbl_ref_unit                  | unit_mrc                     |                      |                  4 | YES           | nvarchar(15)   |
@@ -93,14 +93,14 @@
 | tbl_ref_sla_season_definition | day_name_desc                |                      |                  6 | YES           | nvarchar(9)    |
 | tbl_ref_sla_season_definition | day_rank_id                  |                      |                  7 | YES           | nvarchar(5)    |
 | tbl_ref_sla_season_definition | date_type_id                 |                      |                  8 | YES           | int            |
-| tbl_ref_sla_code              | sla_code                     |                      |                  1 | NO            | int            |
+| tbl_ref_sla_code              | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  1 | NO            | int            |
 | tbl_ref_sla_translation       | sla_trans_id                 |                      |                  1 | NO            | int            |
-| tbl_ref_sla_translation       | sla_id                       |                      |                  2 | NO            | nvarchar(1)    |
+| tbl_ref_sla_translation       | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  2 | NO            | nvarchar(1)    |
 | tbl_ref_sla_translation       | date_category_id             |                      |                  3 | NO            | int            |
-| tbl_ref_sla_translation       | sla_code                     |                      |                  4 | NO            | int            |
+| tbl_ref_sla_translation       | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  4 | NO            | int            |
 | tbl_change_request            | change_request_id            |                      |                  1 | NO            | int            |
-| tbl_change_request            | unit_id                      |                      |                  2 | NO            | nvarchar(30)   |
-| tbl_change_request            | sla_code                     |                      |                  3 | NO            | int            |
+| tbl_change_request            | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
+| tbl_change_request            | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | tbl_change_request            | season_id                    |                      |                  4 | NO            | int            |
 | tbl_change_request            | effective_start              |                      |                  5 | NO            | date           |
 | tbl_change_request            | effective_start_adj          |                      |                  6 | YES           | date           |
@@ -120,8 +120,8 @@
 | tbl_sla_season_date           | effective_end_adj            |                      |                  6 | YES           | date           |
 | tbl_sla_season_date           | date_category_id             |                      |                  7 | YES           | int            |
 | tbl_unit_sla_season           | sla_season_id                |                      |                  1 | NO            | int            |
-| tbl_unit_sla_season           | unit_id                      |                      |                  2 | NO            | nvarchar(30)   |
-| tbl_unit_sla_season           | sla_code                     |                      |                  3 | NO            | int            |
+| tbl_unit_sla_season           | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
+| tbl_unit_sla_season           | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | tbl_unit_sla_season           | season_id                    |                      |                  4 | NO            | int            |
 | tbl_unit_sla_season           | effective                    |                      |                  5 | NO            | bit            |
 | tbl_unit_sla_season           | effective_start_adj          |                      |                  6 | NO            | date           |
