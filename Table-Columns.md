@@ -34,23 +34,23 @@
 | vw_delayed_change_request     | effective_start_adj          |                      |                  6 | YES           | date           |
 | vw_delayed_change_request     | change_request_justification | The written justification as to why a season_id or sla_code needs to be changed for a specific unit_id.                      |                  7 | NO            | nvarchar(2000) |
 | vw_delayed_change_request     | change_request_comments      | The written comments explaining the approval or rejection of a specific change request.                     |                  8 | YES           | nvarchar(2000) |
-| vw_delayed_change_request     | sla_change_status            |                      |                  9 | NO            | int            |
+| vw_delayed_change_request     | sla_change_status            | The unique id that corresponds to a change status.                     |                  9 | NO            | int            |
 | tbl_ref_sla                   | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  1 | NO            | nvarchar(1)    |
 | tbl_ref_sla                   | sla_desc                     |                      |                  2 | YES           | nvarchar(128)  |
 | tbl_ref_sla                   | sla_min_days                 | The minimum number of days required to meet the given sla_id.                     |                  3 | YES           | int            |
 | tbl_ref_sla                   | sla_max_days                 | The maximum number of days required to meet the given sla_id.                     |                  4 | YES           | int            |
-| tbl_ref_sla_change_status     | sla_change_status            |                      |                  1 | NO            | int            |
-| tbl_ref_sla_change_status     | sla_change_status_desc       |                      |                  2 | YES           | nvarchar(128)  |
-| tbl_ref_sla_season_category   | date_category_id             |                      |                  1 | NO            | int            |
-| tbl_ref_sla_season_category   | date_category_desc           |                      |                  2 | YES           | nvarchar(30)   |
-| tbl_ref_sla_season_date_type  | date_type_id                 |                      |                  1 | NO            | int            |
-| tbl_ref_sla_season_date_type  | date_category_id             |                      |                  2 | YES           | int            |
-| tbl_ref_sla_season_date_type  | date_type_desc               |                      |                  3 | YES           | nvarchar(30)   |
-| tbl_ref_sla_season_day_name   | day_name_num                 |                      |                  1 | NO            | int            |
-| tbl_ref_sla_season_day_name   | day_name_desc                |                      |                  2 | NO            | nvarchar(9)    |
-| tbl_ref_sla_season_day_name   | ndays_sunday                 |                      |                  3 | NO            | int            |
-| tbl_ref_sla_season_day_name   | ndays_saturday               |                      |                  4 | NO            | int            |
-| tbl_ref_sla_season_day_rank   | day_rank_id                  |                      |                  1 | NO            | nvarchar(5)    |
+| tbl_ref_sla_change_status     | sla_change_status            | The unique id that corresponds to a change status.                      |                  1 | NO            | int            |
+| tbl_ref_sla_change_status     | sla_change_status_desc       | The description of a change status.                     |                  2 | YES           | nvarchar(128)  |
+| tbl_ref_sla_season_category   | date_category_id             | The unique id representing a date category.                     |                  1 | NO            | int            |
+| tbl_ref_sla_season_category   | date_category_desc           | The description of a date category (ex. in-season or off-season).                      |                  2 | YES           | nvarchar(30)   |
+| tbl_ref_sla_season_date_type  | date_type_id                 | The unique id representing a date type.                     |                  1 | NO            | int            |
+| tbl_ref_sla_season_date_type  | date_category_id             | The unique id representing a date category.                       |                  2 | YES           | int            |
+| tbl_ref_sla_season_date_type  | date_type_desc               | The description of a date type (ex. off-season start or off-season end).                     |                  3 | YES           | nvarchar(30)   |
+| tbl_ref_sla_season_day_name   | day_name_num                 | The numeric value indicating a days rank within a week (ex. Sunday = 1; Saturday = 7).                     |                  1 | NO            | int            |
+| tbl_ref_sla_season_day_name   | day_name_desc                | The name of the day within a week.                     |                  2 | NO            | nvarchar(9)    |
+| tbl_ref_sla_season_day_name   | ndays_sunday                 | The number of days added to the day_name_desc to reach Sunday.                     |                  3 | NO            | int            |
+| tbl_ref_sla_season_day_name   | ndays_saturday               | The number of days added to the day_name_desc to reach Saturday.                      |                  4 | NO            | int            |
+| tbl_ref_sla_season_day_rank   | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  1 | NO            | nvarchar(5)    |
 | tbl_ref_sla_season_day_rank   | day_rank_desc                |                      |                  2 | YES           | nvarchar(128)  |
 | tbl_ref_sla_season_month_name | month_name_num               |                      |                  1 | NO            | int            |
 | tbl_ref_sla_season_month_name | month_name_desc              |                      |                  2 | NO            | nvarchar(9)    |
@@ -59,8 +59,8 @@
 | tbl_ref_calendar              | ref_year                     |                      |                  2 | YES           | int            |
 | tbl_ref_calendar              | month_name_desc              |                      |                  3 | YES           | nvarchar(30)   |
 | tbl_ref_calendar              | day_number                   |                      |                  4 | YES           | int            |
-| tbl_ref_calendar              | day_name_desc                |                      |                  5 | YES           | nvarchar(30)   |
-| tbl_ref_calendar              | day_rank_id                  |                      |                  6 | YES           | nvarchar(5)    |
+| tbl_ref_calendar              | day_name_desc                | The name of the day within a week.                      |                  5 | YES           | nvarchar(30)   |
+| tbl_ref_calendar              | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  6 | YES           | nvarchar(5)    |
 | tbl_ref_unit                  | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | tbl_ref_unit                  | unit_desc                    |                      |                  2 | YES           | nvarchar(80)   |
 | tbl_ref_unit                  | unit_class                   |                      |                  3 | YES           | nvarchar(8)    |
@@ -85,13 +85,13 @@
 | tbl_ref_sla_season_definition | date_ref_fixed               |                      |                  3 | NO            | bit            |
 | tbl_ref_sla_season_definition | month_name_desc              |                      |                  4 | NO            | nvarchar(9)    |
 | tbl_ref_sla_season_definition | date_ref_day_number          |                      |                  5 | YES           | int            |
-| tbl_ref_sla_season_definition | day_name_desc                |                      |                  6 | YES           | nvarchar(9)    |
-| tbl_ref_sla_season_definition | day_rank_id                  |                      |                  7 | YES           | nvarchar(5)    |
+| tbl_ref_sla_season_definition | day_name_desc                | The name of the day within a week.                      |                  6 | YES           | nvarchar(9)    |
+| tbl_ref_sla_season_definition | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  7 | YES           | nvarchar(5)    |
 | tbl_ref_sla_season_definition | date_type_id                 |                      |                  8 | YES           | int            |
 | tbl_ref_sla_code              | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  1 | NO            | int            |
 | tbl_ref_sla_translation       | sla_trans_id                 |                      |                  1 | NO            | int            |
 | tbl_ref_sla_translation       | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  2 | NO            | nvarchar(1)    |
-| tbl_ref_sla_translation       | date_category_id             |                      |                  3 | NO            | int            |
+| tbl_ref_sla_translation       | date_category_id             | The unique id representing a date category.                     |                  3 | NO            | int            |
 | tbl_ref_sla_translation       | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  4 | NO            | int            |
 | tbl_change_request            | change_request_id            | The unique id assigned to a specific change request.                     |                  1 | NO            | int            |
 | tbl_change_request            | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
@@ -101,10 +101,10 @@
 | tbl_change_request            | effective_start_adj          |                      |                  6 | YES           | date           |
 | tbl_change_request            | change_request_justification | The written justification as to why a season_id or sla_code needs to be changed for a specific unit_id.                      |                  7 | NO            | nvarchar(2000) |
 | tbl_change_request            | change_request_comments      | The written comments explaining the approval or rejection of a specific change request.                     |                  8 | YES           | nvarchar(2000) |
-| tbl_change_request            | sla_change_status            |                      |                  9 | NO            | int            |
+| tbl_change_request            | sla_change_status            | The unique id that corresponds to a change status.                     |                  9 | NO            | int            |
 | tbl_change_request_status     | change_request_status_id     |                      |                  1 | NO            | int            |
 | tbl_change_request_status     | change_request_id            | The unique id assigned to a specific change request.                     |                  2 | YES           | int            |
-| tbl_change_request_status     | sla_change_status            |                      |                  3 | YES           | int            |
+| tbl_change_request_status     | sla_change_status            | The unique id that corresponds to a change status.                     |                  3 | YES           | int            |
 | tbl_change_request_status     | created_date_utc             |                      |                  4 | YES           | datetime       |
 | tbl_change_request_status     | created_user                 |                      |                  5 | NO            | nvarchar(7)    |
 | tbl_sla_season_date           | season_date_id               |                      |                  1 | NO            | int            |
@@ -113,7 +113,7 @@
 | tbl_sla_season_date           | effective_start_adj          |                      |                  4 | YES           | date           |
 | tbl_sla_season_date           | effective_end                |                      |                  5 | NO            | date           |
 | tbl_sla_season_date           | effective_end_adj            |                      |                  6 | YES           | date           |
-| tbl_sla_season_date           | date_category_id             |                      |                  7 | YES           | int            |
+| tbl_sla_season_date           | date_category_id             | The unique id representing a date category.                     |                  7 | YES           | int            |
 | tbl_unit_sla_season           | sla_season_id                |                      |                  1 | NO            | int            |
 | tbl_unit_sla_season           | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | tbl_unit_sla_season           | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
