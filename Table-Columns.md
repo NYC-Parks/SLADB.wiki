@@ -61,12 +61,12 @@
 | tbl_ref_calendar              | day_number                   | The day part of the ref_date.                     |                  4 | YES           | int            |
 | tbl_ref_calendar              | day_name_desc                | The name of the day within a week.                      |                  5 | YES           | nvarchar(30)   |
 | tbl_ref_calendar              | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  6 | YES           | nvarchar(5)    |
-| tbl_ref_unit                  | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
+| tbl_ref_unit                  | unit_id                      | The unique id that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | tbl_ref_unit                  | unit_desc                    | The name of the unit.                     |                  2 | YES           | nvarchar(80)   |
 | tbl_ref_unit                  | unit_class                   | The type of unit.                     |                  3 | YES           | nvarchar(8)    |
 | tbl_ref_unit                  | unit_mrc                     | The Parks district in which the unit is located.                     |                  4 | YES           | nvarchar(15)   |
 | tbl_ref_unit                  | unit_status                  | The status of the unit.                     |                  5 | YES           | nvarchar(4)    |
-| tbl_ref_unit                  | gisobjid                     | The unique identifier that links the unit to GIS.                     |                  6 | YES           | numeric(38,0)  |
+| tbl_ref_unit                  | gisobjid                     | The unique id that links the unit to GIS.                     |                  6 | YES           | numeric(38,0)  |
 | tbl_ref_unit                  | unit_commiss                 | The date the unit was acquired or created by Parks.                     |                  7 | YES           | datetime       |
 | tbl_ref_unit                  | unit_updated                 | The date the record was last updated.                     |                  8 | YES           | datetime       |
 | tbl_ref_unit                  | unit_withdraw                | The date the unit went out of service.                    |                  9 | YES           | datetime       |
@@ -78,13 +78,13 @@
 | tbl_sla_season                | effective_start_adj          | The Sunday on or following the effective_start date of the season. This is the date on which the season became effective.                     |                  6 | YES           | date           |
 | tbl_sla_season                | effective_end                | The date on which the season is approved to end.                     |                  7 | YES           | date           |
 | tbl_sla_season                | effective_end_adj            | The Saturday on or following the effective_end date of the season. This is the date on which the season stops being effective.                     |                  8 | YES           | date           |
-| tbl_sla_season                | created_date_utc             |                      |                  9 | YES           | datetime       |
-| tbl_sla_season                | updated_date_utc             |                      |                 10 | YES           | datetime       |
-| tbl_ref_sla_season_definition | season_date_ref_id           |                      |                  1 | NO            | int            |
+| tbl_sla_season                | created_date_utc             | The date and time in UTC the record was created.                     |                  9 | YES           | datetime       |
+| tbl_sla_season                | updated_date_utc             | The date and time in UTC the record was last updated.                     |                 10 | YES           | datetime       |
+| tbl_ref_sla_season_definition | season_date_ref_id           | The unique id for each season date.                     |                  1 | NO            | int            |
 | tbl_ref_sla_season_definition | season_id                    | The unique id assigned to a specific season.                      |                  2 | YES           | int            |
-| tbl_ref_sla_season_definition | date_ref_fixed               |                      |                  3 | NO            | bit            |
+| tbl_ref_sla_season_definition | date_ref_fixed               | Indicates whether or not the date is a calendar date irrespective of the day of the week. Examples 1/1/2019 or 1/1/2020                     |                  3 | NO            | bit            |
 | tbl_ref_sla_season_definition | month_name_desc              | The name of the month.                     |                  4 | NO            | nvarchar(9)    |
-| tbl_ref_sla_season_definition | date_ref_day_number          |                      |                  5 | YES           | int            |
+| tbl_ref_sla_season_definition | date_ref_day_number          | The day of a month.                    |                  5 | YES           | int            |
 | tbl_ref_sla_season_definition | day_name_desc                | The name of the day within a week.                      |                  6 | YES           | nvarchar(9)    |
 | tbl_ref_sla_season_definition | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  7 | YES           | nvarchar(5)    |
 | tbl_ref_sla_season_definition | date_type_id                 |                      |                  8 | YES           | int            |
@@ -97,22 +97,22 @@
 | tbl_change_request            | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | tbl_change_request            | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | tbl_change_request            | season_id                    | The unique id assigned to a specific season.                      |                  4 | NO            | int            |
-| tbl_change_request            | effective_start              |                      |                  5 | NO            | date           |
-| tbl_change_request            | effective_start_adj          |                      |                  6 | YES           | date           |
+| tbl_change_request            | effective_start              | The date on which the sla_code and season_id are approved to start for a unit.                       |                  5 | NO            | date           |
+| tbl_change_request            | effective_start_adj          | The Sunday on or following the effective_start date of the change request. This is the date on which the change became or should become effective.                         |                  6 | YES           | date           |
 | tbl_change_request            | change_request_justification | The written justification as to why a season_id or sla_code needs to be changed for a specific unit_id.                      |                  7 | NO            | nvarchar(2000) |
 | tbl_change_request            | change_request_comments      | The written comments explaining the approval or rejection of a specific change request.                     |                  8 | YES           | nvarchar(2000) |
 | tbl_change_request            | sla_change_status            | The unique id that corresponds to a change status.                     |                  9 | NO            | int            |
-| tbl_change_request_status     | change_request_status_id     |                      |                  1 | NO            | int            |
+| tbl_change_request_status     | change_request_status_id     | The unique id assigned to a specific change request and status record.                     |                  1 | NO            | int            |
 | tbl_change_request_status     | change_request_id            | The unique id assigned to a specific change request.                     |                  2 | YES           | int            |
 | tbl_change_request_status     | sla_change_status            | The unique id that corresponds to a change status.                     |                  3 | YES           | int            |
-| tbl_change_request_status     | created_date_utc             |                      |                  4 | YES           | datetime       |
-| tbl_change_request_status     | created_user                 |                      |                  5 | NO            | nvarchar(7)    |
-| tbl_sla_season_date           | season_date_id               |                      |                  1 | NO            | int            |
+| tbl_change_request_status     | created_date_utc             | The date and time in UTC the record was created.                     |                  4 | YES           | datetime       |
+| tbl_change_request_status     | created_user                 | The ERN of the employee that created the status record.                     |                  5 | NO            | nvarchar(7)    |
+| tbl_sla_season_date           | season_date_id               | The unique id assigned to each in season and off season date for a specific season.                     |                  1 | NO            | int            |
 | tbl_sla_season_date           | season_id                    | The unique id assigned to a specific season.                      |                  2 | YES           | int            |
-| tbl_sla_season_date           | effective_start              |                      |                  3 | NO            | date           |
-| tbl_sla_season_date           | effective_start_adj          |                      |                  4 | YES           | date           |
-| tbl_sla_season_date           | effective_end                |                      |                  5 | NO            | date           |
-| tbl_sla_season_date           | effective_end_adj            |                      |                  6 | YES           | date           |
+| tbl_sla_season_date           | effective_start              | The date on which the the in season or off season period of a season_id is approved to start.                       |                  3 | NO            | date           |
+| tbl_sla_season_date           | effective_start_adj          | The Sunday on or following the effective_start date. This is the date on which the period of a season became effective.                       |                  4 | YES           | date           |
+| tbl_sla_season_date           | effective_end                | The date on which the the in season or off season period of a season_id is approved to end.                      |                  5 | NO            | date           |
+| tbl_sla_season_date           | effective_end_adj            | The Saturday on or following the effective_end date. This is the date on which the period of a season stops being effective.                     |                  6 | YES           | date           |
 | tbl_sla_season_date           | date_category_id             | The unique id representing a date category.                     |                  7 | YES           | int            |
 | tbl_unit_sla_season           | sla_season_id                |                      |                  1 | NO            | int            |
 | tbl_unit_sla_season           | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
