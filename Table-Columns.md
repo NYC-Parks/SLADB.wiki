@@ -69,15 +69,15 @@
 | tbl_ref_unit                  | gisobjid                     | The unique identifier that links the unit to GIS.                     |                  6 | YES           | numeric(38,0)  |
 | tbl_ref_unit                  | unit_commiss                 | The date the unit was acquired or created by Parks.                     |                  7 | YES           | datetime       |
 | tbl_ref_unit                  | unit_updated                 | The date the record was last updated.                     |                  8 | YES           | datetime       |
-| tbl_ref_unit                  | unit_withdraw                | The date the unit went out of service.                     |                  9 | YES           | datetime       |
+| tbl_ref_unit                  | unit_withdraw                | The date the unit went out of service.                    |                  9 | YES           | datetime       |
 | tbl_sla_season                | season_id                    | The unique id assigned to a specific season.                      |                  1 | NO            | int            |
-| tbl_sla_season                | season_desc                  |                      |                  2 | YES           | nvarchar(128)  |
-| tbl_sla_season                | year_round                   |                      |                  3 | NO            | bit            |
-| tbl_sla_season                | effective                    |                      |                  4 | NO            | bit            |
-| tbl_sla_season                | effective_start              |                      |                  5 | NO            | date           |
-| tbl_sla_season                | effective_start_adj          |                      |                  6 | YES           | date           |
-| tbl_sla_season                | effective_end                |                      |                  7 | YES           | date           |
-| tbl_sla_season                | effective_end_adj            |                      |                  8 | YES           | date           |
+| tbl_sla_season                | season_desc                  | Description of a season_id.                     |                  2 | YES           | nvarchar(128)  |
+| tbl_sla_season                | year_round                   | A season that runs throughout the entire calendar year and does not allow for variability in the SLAs.                     |                  3 | NO            | bit            |
+| tbl_sla_season                | effective                    | Indicates whether or not the season is currently authorized to be assigned.                     |                  4 | NO            | bit            |
+| tbl_sla_season                | effective_start              | The date on which the season is approved to start.                     |                  5 | NO            | date           |
+| tbl_sla_season                | effective_start_adj          | The Sunday on or following the effective_start date of the season. This is the date on which the season became effective.                     |                  6 | YES           | date           |
+| tbl_sla_season                | effective_end                | The date on which the season is approved to end.                     |                  7 | YES           | date           |
+| tbl_sla_season                | effective_end_adj            | The Saturday on or following the effective_end date of the season. This is the date on which the season stops being effective.                     |                  8 | YES           | date           |
 | tbl_sla_season                | created_date_utc             |                      |                  9 | YES           | datetime       |
 | tbl_sla_season                | updated_date_utc             |                      |                 10 | YES           | datetime       |
 | tbl_ref_sla_season_definition | season_date_ref_id           |                      |                  1 | NO            | int            |
@@ -118,7 +118,7 @@
 | tbl_unit_sla_season           | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | tbl_unit_sla_season           | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | tbl_unit_sla_season           | season_id                    | The unique id assigned to a specific season.                      |                  4 | NO            | int            |
-| tbl_unit_sla_season           | effective                    |                      |                  5 | NO            | bit            |
+| tbl_unit_sla_season           | effective                    | Indicates whether or not the sla_code and season_id assigned to a unit_id are effective as of current date.                       |                  5 | NO            | bit            |
 | tbl_unit_sla_season           | effective_start_adj          |                      |                  6 | NO            | date           |
 | tbl_unit_sla_season           | effective_end_adj            |                      |                  7 | YES           | date           |
 | tbl_unit_sla_season           | change_request_id            | The unique id assigned to a specific change request.                     |                  8 | YES           | int            |
