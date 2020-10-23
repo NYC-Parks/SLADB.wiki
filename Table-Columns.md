@@ -55,21 +55,21 @@
 | tbl_ref_sla_season_month_name | month_name_num               | The numeric representation of a month within a year.                     |                  1 | NO            | int            |
 | tbl_ref_sla_season_month_name | month_name_desc              | The name of the month.                     |                  2 | NO            | nvarchar(9)    |
 | tbl_ref_sla_season_month_name | month_max_days               | The maximum number of days within a month (note: Feb. is limited to 28 days).                     |                  3 | NO            | int            |
-| tbl_ref_calendar              | ref_date                     |                      |                  1 | NO            | date           |
-| tbl_ref_calendar              | ref_year                     |                      |                  2 | YES           | int            |
-| tbl_ref_calendar              | month_name_desc              |                      |                  3 | YES           | nvarchar(30)   |
-| tbl_ref_calendar              | day_number                   |                      |                  4 | YES           | int            |
+| tbl_ref_calendar              | ref_date                     | A date value formatted as yyyy-mm-dd.                     |                  1 | NO            | date           |
+| tbl_ref_calendar              | ref_year                     | The year part of the ref_date.                     |                  2 | YES           | int            |
+| tbl_ref_calendar              | month_name_desc              | The month name of the ref_date.                      |                  3 | YES           | nvarchar(30)   |
+| tbl_ref_calendar              | day_number                   | The day part of the ref_date.                     |                  4 | YES           | int            |
 | tbl_ref_calendar              | day_name_desc                | The name of the day within a week.                      |                  5 | YES           | nvarchar(30)   |
 | tbl_ref_calendar              | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  6 | YES           | nvarchar(5)    |
 | tbl_ref_unit                  | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
-| tbl_ref_unit                  | unit_desc                    |                      |                  2 | YES           | nvarchar(80)   |
-| tbl_ref_unit                  | unit_class                   |                      |                  3 | YES           | nvarchar(8)    |
-| tbl_ref_unit                  | unit_mrc                     |                      |                  4 | YES           | nvarchar(15)   |
-| tbl_ref_unit                  | unit_status                  |                      |                  5 | YES           | nvarchar(4)    |
-| tbl_ref_unit                  | gisobjid                     |                      |                  6 | YES           | numeric(38,0)  |
-| tbl_ref_unit                  | unit_commiss                 |                      |                  7 | YES           | datetime       |
-| tbl_ref_unit                  | unit_updated                 |                      |                  8 | YES           | datetime       |
-| tbl_ref_unit                  | unit_withdraw                |                      |                  9 | YES           | datetime       |
+| tbl_ref_unit                  | unit_desc                    | The name of the unit.                     |                  2 | YES           | nvarchar(80)   |
+| tbl_ref_unit                  | unit_class                   | The type of unit.                     |                  3 | YES           | nvarchar(8)    |
+| tbl_ref_unit                  | unit_mrc                     | The Parks district in which the unit is located.                     |                  4 | YES           | nvarchar(15)   |
+| tbl_ref_unit                  | unit_status                  | The status of the unit.                     |                  5 | YES           | nvarchar(4)    |
+| tbl_ref_unit                  | gisobjid                     | The unique identifier that links the unit to GIS.                     |                  6 | YES           | numeric(38,0)  |
+| tbl_ref_unit                  | unit_commiss                 | The date the unit was acquired or created by Parks.                     |                  7 | YES           | datetime       |
+| tbl_ref_unit                  | unit_updated                 | The date the record was last updated.                     |                  8 | YES           | datetime       |
+| tbl_ref_unit                  | unit_withdraw                | The date the unit went out of service.                     |                  9 | YES           | datetime       |
 | tbl_sla_season                | season_id                    | The unique id assigned to a specific season.                      |                  1 | NO            | int            |
 | tbl_sla_season                | season_desc                  |                      |                  2 | YES           | nvarchar(128)  |
 | tbl_sla_season                | year_round                   |                      |                  3 | NO            | bit            |
