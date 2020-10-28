@@ -41,11 +41,11 @@ fn - Indicates that this object is a function.
 logical_name - The name of the function object should be meaningful and/or logical. For example, a function that converts the format of a date should be named fn_dateformat rather than fn_function1.
 
 # Triggers
-trg_<timing><dml_events>\_<table_object>
+trg_\<timing><dml_events>\_<table_object>
 
 OR
 
-trg_<timing><dml_events>_<purpose>
+trg_\<timing><dml_events>_\<purpose>
 
 A trigger always fires after one or more data manipulation language (DML) events occur. These events include an insert, update or delete. The trigger must always reference an existing table object.
 
