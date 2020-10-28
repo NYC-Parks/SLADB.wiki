@@ -4,10 +4,9 @@
 - As the Chief Operating Officer or Citywide Admin I would like to have the ability to review, approve or deny SLA and/or season change requests for units that have appropriate documentation so that I can make an informed decision. I would also like to be notified and reminded by email that a new request has been submitted. I would like this functionality so that I can more effectively manage SLA and seasons across all NYC Parks’ units.
 
 Tables Affected:
-- tbl_change_request: DAN TO ADD DETAILS
-- tbl_change_request_status: DAN TO ADD DETAILS
-
-https://trello.com/c/gEQlMxOH/195-sla-or-season-change-request-related-to-sladb
+- tbl_change_request
+- tbl_change_request_status
+- tbl_unit_sla_season
 
 ## New or Updated Seasons
 
