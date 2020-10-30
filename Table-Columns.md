@@ -119,11 +119,13 @@
 | tbl_unit_sla_season           | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | tbl_unit_sla_season           | season_id                    | The unique id assigned to a specific season.                      |                  4 | NO            | int            |
 | tbl_unit_sla_season           | effective                    | Indicates whether or not the sla_code and season_id assigned to a unit_id are effective as of current date.                       |                  5 | NO            | bit            |
-| tbl_unit_sla_season           | effective_start_adj          |                      |                  6 | NO            | date           |
-| tbl_unit_sla_season           | effective_end_adj            |                      |                  7 | YES           | date           |
+| tbl_unit_sla_season           | effective_start_adj          | The Sunday on which the unit, sla_code, and season_id became effective.
+                     |                  6 | NO            | date           |
+| tbl_unit_sla_season           | effective_end_adj            | The Saturday on which the unit, sla_code, and season_id stops being effective.
+                     |                  7 | YES           | date           |
 | tbl_unit_sla_season           | change_request_id            | The unique id assigned to a specific change request.                     |                  8 | YES           | int            |
-| tbl_unit_sla_season           | created_date_utc             |                      |                  9 | YES           | datetime       |
-| tbl_unit_sla_season           | updated_date_utc             |                      |                 10 | YES           | datetime       |
-| tbl_sla_season_change         | season_change_id             |                      |                  1 | NO            | int            |
-| tbl_sla_season_change         | old_season_id                |                      |                  2 | NO            | int            |
-| tbl_sla_season_change         | new_season_id                |                      |                  3 | NO            | int            |
+| tbl_unit_sla_season           | created_date_utc             | The date and time in UTC the record was created.                     |                  9 | YES           | datetime       |
+| tbl_unit_sla_season           | updated_date_utc             | The date and time in UTC the record was last updated.                     |                 10 | YES           | datetime       |
+| tbl_sla_season_change         | season_change_id             | The unique id assigned to a specific season change.                     |                  1 | NO            | int            |
+| tbl_sla_season_change         | old_season_id                | The season_id of the season that is being replaced.                     |                  2 | NO            | int            |
+| tbl_sla_season_change         | new_season_id                | The season_id of the season that is replacing the old record.                     |                  3 | NO            | int            |
