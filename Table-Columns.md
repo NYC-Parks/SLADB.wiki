@@ -13,25 +13,25 @@
 | vw_sla_code_pivot             | off_season_sla               | The translation of the sla_code into the off-season sla_id.                       |                  3 | YES           | nvarchar(1)    |
 | vw_sla_code_pivot             | year_round                   | A binary indicator of whether the season runs throughout the entire calendar year.                    |                  4 | YES           | bit            |
 | vw_unit_sla_season_unassigned | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
-| vw_unit_sla_season_unassigned | unit_desc                    |                      |                  2 | YES           | nvarchar(80)   |
-| vw_unit_sla_season_unassigned | unit_class                   |                      |                  3 | YES           | nvarchar(8)    |
-| vw_unit_sla_season_unassigned | unit_mrc                     |                      |                  4 | YES           | nvarchar(15)   |
-| vw_unit_sla_season_unassigned | unit_status                  |                      |                  5 | YES           | nvarchar(4)    |
-| vw_unit_sla_season_unassigned | gisobjid                     |                      |                  6 | YES           | numeric(38,0)  |
-| vw_unit_sla_season_unassigned | unit_commiss                 |                      |                  7 | YES           | datetime       |
-| vw_unit_sla_season_unassigned | unit_updated                 |                      |                  8 | YES           | datetime       |
-| vw_unit_sla_season_unassigned | unit_withdraw                |                      |                  9 | YES           | datetime       |
+| vw_unit_sla_season_unassigned | unit_desc                    | The name of the unit.                     |                  2 | YES           | nvarchar(80)   |
+| vw_unit_sla_season_unassigned | unit_class                   | The type of unit.                      |                  3 | YES           | nvarchar(8)    |
+| vw_unit_sla_season_unassigned | unit_mrc                     | The Parks district in which the unit is located.                     |                  4 | YES           | nvarchar(15)   |
+| vw_unit_sla_season_unassigned | unit_status                  | The status of a unit.                     |                  5 | YES           | nvarchar(4)    |
+| vw_unit_sla_season_unassigned | gisobjid                     | The unique id that links a unit to GIS.                     |                  6 | YES           | numeric(38,0)  |
+| vw_unit_sla_season_unassigned | unit_commiss                 | The date the unit was acquired or created by Parks.                     |                  7 | YES           | datetime       |
+| vw_unit_sla_season_unassigned | unit_updated                 | The date the record was last updated.                     |                  8 | YES           | datetime       |
+| vw_unit_sla_season_unassigned | unit_withdraw                | The date the unit went out of service.                     |                  9 | YES           | datetime       |
 | vw_unit_sla_season_last_id    | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  1 | NO            | nvarchar(30)   |
 | vw_unit_sla_season_last_id    | sla_season_id                | The unique id assigned to each row of a data in tbl_unit_sla_season.                     |                  2 | NO            | int            |
-| vw_unit_sla_season_last_id    | effective_start_adj          |                      |                  3 | NO            | date           |
+| vw_unit_sla_season_last_id   | effective_start_adj          | The Sunday on which the unit, sla_code, and season_id became effective.                     |                  3 | NO            | date           |
 | vw_unit_sla_season_last_id    | row_rank                     | For each unit_id where effective = 1 in tbl_unit_sla_season, the rank of that record ordered by the effective_start_adj date.                     |                  4 | YES           | bigint         |
 | vw_unit_sla_season_last_id    | n                            | The count of records for each unit_id where effective = 1 in tbl_unit_sla_season.                     |                  5 | YES           | int            |
 | vw_delayed_change_request     | change_request_id            | The unique id assigned to a specific change request.                     |                  1 | NO            | int            |
 | vw_delayed_change_request     | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | vw_delayed_change_request     | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | vw_delayed_change_request     | season_id                    | The unique id assigned to a specific season.                     |                  4 | NO            | int            |
-| vw_delayed_change_request     | effective_start              |                      |                  5 | NO            | date           |
-| vw_delayed_change_request     | effective_start_adj          |                      |                  6 | YES           | date           |
+| vw_delayed_change_request     | effective_start              | The date on which the sla_code and season_id are approved to start for a unit.                     |                  5 | NO            | date           |
+| vw_delayed_change_request     | effective_start_adj          | The Sunday on or following the effective_start date of the change request. This is the date on which the change became or should become effective.                     |                  6 | YES           | date           |
 | vw_delayed_change_request     | change_request_justification | The written justification as to why a season_id or sla_code needs to be changed for a specific unit_id.                      |                  7 | NO            | nvarchar(2000) |
 | vw_delayed_change_request     | change_request_comments      | The written comments explaining the approval or rejection of a specific change request.                     |                  8 | YES           | nvarchar(2000) |
 | vw_delayed_change_request     | sla_change_status            | The unique id that corresponds to a change status.                     |                  9 | NO            | int            |
@@ -114,7 +114,7 @@
 | tbl_sla_season_date           | effective_end                | The date on which the the in season or off season period of a season_id is approved to end.                      |                  5 | NO            | date           |
 | tbl_sla_season_date           | effective_end_adj            | The Saturday on or following the effective_end date. This is the date on which the period of a season stops being effective.                     |                  6 | YES           | date           |
 | tbl_sla_season_date           | date_category_id             | The unique id representing a date category.                     |                  7 | YES           | int            |
-| tbl_unit_sla_season           | sla_season_id                |                      |                  1 | NO            | int            |
+| tbl_unit_sla_season           | sla_season_id                | The unique id assigned to each row of a data in tbl_unit_sla_season.                     |                  1 | NO            | int            |
 | tbl_unit_sla_season           | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  2 | NO            | nvarchar(30)   |
 | tbl_unit_sla_season           | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  3 | NO            | int            |
 | tbl_unit_sla_season           | season_id                    | The unique id assigned to a specific season.                      |                  4 | NO            | int            |
