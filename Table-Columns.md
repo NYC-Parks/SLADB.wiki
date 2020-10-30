@@ -1,7 +1,7 @@
 | table_name                    | column_name                  | column_description   |   ordinal_position | is_nullable   | data_type      |
 |:------------------------------|:-----------------------------|:---------------------|-------------------:|:--------------|:---------------|
-| vw_sla_historic               | borough                      |                      |                  1 | YES           | nvarchar(1)    |
-| vw_sla_historic               | district                     |                      |                  2 | YES           | nvarchar(15)   |
+| vw_sla_historic               | borough                      | The borough in which the unit is located.                     |                  1 | YES           | nvarchar(1)    |
+| vw_sla_historic               | district                     | The name of the park district in which the unit is located.                     |                  2 | YES           | nvarchar(15)   |
 | vw_sla_historic               | unit_id                      | The unique identifier that represents an administrative geographic entity created for operational purposes that generally follows visible and identifiable features, such as man-made [fence or highway] or natural [cliff or water] physical features.                     |                  3 | NO            | nvarchar(30)   |
 | vw_sla_historic               | effective_start_adj          |                      |                  4 | YES           | date           |
 | vw_sla_historic               | effective_end_adj            |                      |                  5 | YES           | date           |
@@ -36,7 +36,7 @@
 | vw_delayed_change_request     | change_request_comments      | The written comments explaining the approval or rejection of a specific change request.                     |                  8 | YES           | nvarchar(2000) |
 | vw_delayed_change_request     | sla_change_status            | The unique identifier that corresponds to a change status.                     |                  9 | NO            | int            |
 | tbl_ref_sla                   | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  1 | NO            | nvarchar(1)    |
-| tbl_ref_sla                   | sla_desc                     |                      |                  2 | YES           | nvarchar(128)  |
+| tbl_ref_sla                   | sla_desc                     | The human-readable description of an sla.                     |                  2 | YES           | nvarchar(128)  |
 | tbl_ref_sla                   | sla_min_days                 | The minimum number of days required to meet the given sla_id.                     |                  3 | YES           | int            |
 | tbl_ref_sla                   | sla_max_days                 | The maximum number of days required to meet the given sla_id.                     |                  4 | YES           | int            |
 | tbl_ref_sla_change_status     | sla_change_status            | The unique identifier that corresponds to a change status.                      |                  1 | NO            | int            |
@@ -89,7 +89,7 @@
 | tbl_ref_sla_season_definition | day_rank_id                  | The numeric representation of a day of the week relative to the number of times that the day occurs within a given month and year. Example: Monday, October 19th of 2020 is the third Monday of October in the year 2020; the day rank in this example is 3.                     |                  7 | YES           | nvarchar(5)    |
 | tbl_ref_sla_season_definition | date_type_id                 |                      |                  8 | YES           | int            |
 | tbl_ref_sla_code              | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  1 | NO            | int            |
-| tbl_ref_sla_translation       | sla_trans_id                 |                      |                  1 | NO            | int            |
+| tbl_ref_sla_translation       | sla_trans_id                 | The unique identifier representing a sla translation record.                     |                  1 | NO            | int            |
 | tbl_ref_sla_translation       | sla_id                       | The alphanumeric, human-readable value for the SLA that is understood by the business owners.                     |                  2 | NO            | nvarchar(1)    |
 | tbl_ref_sla_translation       | date_category_id             | The unique identifier representing a date category.                     |                  3 | NO            | int            |
 | tbl_ref_sla_translation       | sla_code                     | A numeric value assigned to each unique combination of sla_id that is assigned to a unit.                      |                  4 | NO            | int            |
