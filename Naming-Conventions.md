@@ -19,13 +19,13 @@ ref - Indicates that the view is used for reference purposes. The absence of a r
 logical_name - The name of the view object should be meaningful and/or logical. For example, a view showing historic sales data should be named vw_sales or vw_sales_historic rather than vw_view1.
 
 # Stored Procedures
-sp_[dml_events]\_<table_object>
+usp_[dml_events]\_<table_object>
 
 OR
 
-sp_[purpose]
+usp_[purpose]
 
-sp - Indicates that this object is a stored procedure.
+usp - Indicates that this object is a user stored procedure.
 
 dml_events - Indicates the relevant DML events associated with this stored procedure. i = insert, u = update, d = delete, m = merge. More than one DML event could be apply to given stored procedure.
 
