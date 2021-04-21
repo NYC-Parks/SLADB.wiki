@@ -4,7 +4,7 @@
 #### Git
 - Log into the server and make sure that Git Bash is installed
 >- If Git Bash is not installed, then download and install it [here](https://git-scm.com/downloads).
->- Once Git Bash is installed then type and run the following commands
+>- Once Git Bash is installed, then type and run the following commands
 ```
 > cd d:
 > mkdir Projects
