@@ -20,4 +20,7 @@ Translation:
 
 #### Linked Servers
 
-#### Files
+#### Credential Files
+
+#### Running the Batch File
+
