@@ -17,7 +17,8 @@ begin transaction
 
 commit;
 
-enable trigger dbo.trg_fu_tbl_change_request on sladb.dbo.tbl_change_request```
+enable trigger dbo.trg_fu_tbl_change_request on sladb.dbo.tbl_change_request
+```
 
 
 ## Disable Constraints
