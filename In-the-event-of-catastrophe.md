@@ -14,7 +14,7 @@ begin transaction
 
               set effective_start_adj = 'YYYY-MM-DD'
 
-              where change_request_id in(nnnnn)
+              where change_request_id in(nnnnn, mmmmm, ppppp)
 
 commit;
 
