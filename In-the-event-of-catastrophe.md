@@ -2,7 +2,8 @@ In the event that the job failed or one or more stored procedures/triggers encou
 
 ## Disable Triggers
 
-```use sladb
+```
+use sladb
 go
 
 disable trigger dbo.trg_fu_tbl_change_request on sladb.dbo.tbl_change_request
